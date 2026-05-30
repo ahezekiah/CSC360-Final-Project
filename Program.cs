@@ -2,63 +2,45 @@
 
 namespace CSC360_Final_Project
 {
-    // FACTORY METHOD PATTERN
-    // Category: Creational Pattern
-    // Purpose: Lets a factory class decide which object to create.
-    // This helps because the client code does not directly create Dog or Cat using "new".
+    // ADAPTER PATTERN
+    // Category: Structural Pattern
+    // Purpose: Allows two incompatible interfaces to work together.
+    // Example: An old charger does not match the phone's expected charger interface,
+    // so we use an adapter to connect them.
 
-    // PRODUCT:
-    // This interface defines what every animal must be able to do.
-    public interface IAnimal
+    // TARGET INTERFACE:
+    // This is what the client expects to use.
+    public interface IPhoneCharger
     {
-        void Speak();
+        void ChargePhone();
     }
 
-    // CONCRETE PRODUCT:
-    // Dog is one real object that the factory can create.
-    public class Dog : IAnimal
+    // ADAPTEE:
+    // This is the existing class with a different method name/interface.
+    // We do not want to change this old class.
+    public class OldCharger
     {
-        public void Speak()
+        public void ConnectOldCable()
         {
-            Console.WriteLine("Dog says: Woof!");
+            Console.WriteLine("Charging with old charger.");
         }
     }
 
-    // CONCRETE PRODUCT:
-    // Cat is another real object that the factory can create.
-    public class Cat : IAnimal
+    // ADAPTER:
+    // This class makes OldCharger fit the IPhoneCharger interface.
+    public class ChargerAdapter : IPhoneCharger
     {
-        public void Speak()
+        private readonly OldCharger _oldCharger;
+
+        public ChargerAdapter(OldCharger oldCharger)
         {
-            Console.WriteLine("Cat says: Meow!");
+            _oldCharger = oldCharger;
         }
-    }
 
-    // CREATOR:
-    // This abstract factory defines the factory method.
-    // It does not decide the exact animal here.
-    public abstract class AnimalFactory
-    {
-        public abstract IAnimal CreateAnimal();
-    }
-
-    // CONCRETE CREATOR:
-    // This factory specifically creates Dogs.
-    public class DogFactory : AnimalFactory
-    {
-        public override IAnimal CreateAnimal()
+        public void ChargePhone()
         {
-            return new Dog();
-        }
-    }
-
-    // CONCRETE CREATOR:
-    // This factory specifically creates Cats.
-    public class CatFactory : AnimalFactory
-    {
-        public override IAnimal CreateAnimal()
-        {
-            return new Cat();
+            // The adapter translates the expected method into the old method.
+            _oldCharger.ConnectOldCable();
         }
     }
 
@@ -66,22 +48,23 @@ namespace CSC360_Final_Project
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Factory Method Demo");
-            Console.WriteLine("-------------------");
+            Console.WriteLine("Adapter Pattern Demo");
+            Console.WriteLine("--------------------");
 
-            // The client works with the factory, not the exact class directly.
-            AnimalFactory dogFactory = new DogFactory();
-            IAnimal dog = dogFactory.CreateAnimal();
-            dog.Speak();
+            // Client has an old charger.
+            OldCharger oldCharger = new OldCharger();
 
-            AnimalFactory catFactory = new CatFactory();
-            IAnimal cat = catFactory.CreateAnimal();
-            cat.Speak();
+            // Client wraps the old charger inside an adapter.
+            IPhoneCharger charger = new ChargerAdapter(oldCharger);
+
+            // Client can now use the expected interface.
+            charger.ChargePhone();
 
             Console.WriteLine();
             Console.WriteLine("Demo Explanation:");
-            Console.WriteLine("Factory Method is creational because it controls object creation.");
-            Console.WriteLine("Instead of the client creating animals directly, the factories create them.");
+            Console.WriteLine("Adapter is structural because it changes how classes connect.");
+            Console.WriteLine("The old charger did not match the phone charger interface,");
+            Console.WriteLine("so the adapter made it compatible without changing OldCharger.");
 
             Console.ReadLine();
         }

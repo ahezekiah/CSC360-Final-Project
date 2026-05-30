@@ -1,26 +1,21 @@
-# Factory Method Pattern
+# Observer Pattern
 
 ## Category
-Creational Design Pattern
+Behavioral Design Pattern
 
 ## Real World Example
-A pet store creates different animals without the client needing to know how each animal is created.
+Students subscribe to announcements from a teacher.
 
 ## Required Elements
 
-### Product
-IAnimal
+### Subject
+Teacher
 
-### Concrete Product
-Dog
-Cat
+### Observer Interface
+IObserver
 
-### Creator
-AnimalFactory
-
-### Concrete Creator
-DogFactory
-CatFactory
+### Concrete Observer
+Student
 
 ## Demo
 
@@ -28,9 +23,9 @@ Run the application.
 
 Expected Output:
 
-Dog says: Woof!
-Cat says: Meow!
+Amanda received: Exam is Friday!
+John received: Exam is Friday!
 
 ## Why Use It?
 
-Factory Method allows object creation to be centralized and makes adding new products easier.
+Observer allows one object to notify many objects automatically when changes occur.
