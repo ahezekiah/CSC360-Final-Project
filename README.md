@@ -1,21 +1,24 @@
-# Observer Pattern
+# Adapter Pattern
 
 ## Category
-Behavioral Design Pattern
+Structural Design Pattern
 
 ## Real World Example
-Students subscribe to announcements from a teacher.
+Using an adapter so an old phone charger can work with a newer phone.
 
 ## Required Elements
 
-### Subject
-Teacher
+### Target Interface
+IPhoneCharger
 
-### Observer Interface
-IObserver
+### Adaptee
+OldCharger
 
-### Concrete Observer
-Student
+### Adapter
+ChargerAdapter
+
+### Client
+Program
 
 ## Demo
 
@@ -23,9 +26,8 @@ Run the application.
 
 Expected Output:
 
-Amanda received: Exam is Friday!
-John received: Exam is Friday!
+Charging with old charger.
 
 ## Why Use It?
 
-Observer allows one object to notify many objects automatically when changes occur.
+Adapter allows incompatible interfaces to work together without changing existing code.
