@@ -1,46 +1,54 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace CSC360_Final_Project
 {
-    // ADAPTER PATTERN
-    // Category: Structural Pattern
-    // Purpose: Allows two incompatible interfaces to work together.
-    // Example: An old charger does not match the phone's expected charger interface,
-    // so we use an adapter to connect them.
+    // OBSERVER PATTERN
+    // Category: Behavioral Pattern
+    // Purpose: Lets one object notify many other objects when something happens.
+    // Example: A teacher sends an announcement, and all subscribed students receive it.
 
-    // TARGET INTERFACE:
-    // This is what the client expects to use.
-    public interface IPhoneCharger
+    // OBSERVER INTERFACE:
+    // Every observer must have an Update method.
+    public interface IObserver
     {
-        void ChargePhone();
+        void Update(string message);
     }
 
-    // ADAPTEE:
-    // This is the existing class with a different method name/interface.
-    // We do not want to change this old class.
-    public class OldCharger
+    // CONCRETE OBSERVER:
+    // Student receives updates from the subject.
+    public class Student : IObserver
     {
-        public void ConnectOldCable()
+        private readonly string _name;
+
+        public Student(string name)
         {
-            Console.WriteLine("Charging with old charger.");
+            _name = name;
+        }
+
+        public void Update(string message)
+        {
+            Console.WriteLine($"{_name} received: {message}");
         }
     }
 
-    // ADAPTER:
-    // This class makes OldCharger fit the IPhoneCharger interface.
-    public class ChargerAdapter : IPhoneCharger
+    // SUBJECT:
+    // Teacher keeps track of all observers and notifies them.
+    public class Teacher
     {
-        private readonly OldCharger _oldCharger;
+        private readonly List<IObserver> _observers = new List<IObserver>();
 
-        public ChargerAdapter(OldCharger oldCharger)
+        public void Subscribe(IObserver observer)
         {
-            _oldCharger = oldCharger;
+            _observers.Add(observer);
         }
 
-        public void ChargePhone()
+        public void Notify(string announcement)
         {
-            // The adapter translates the expected method into the old method.
-            _oldCharger.ConnectOldCable();
+            foreach (var observer in _observers)
+            {
+                observer.Update(announcement);
+            }
         }
     }
 
@@ -48,23 +56,29 @@ namespace CSC360_Final_Project
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Adapter Pattern Demo");
-            Console.WriteLine("--------------------");
+            Console.WriteLine("Observer Pattern Demo");
+            Console.WriteLine("---------------------");
 
-            // Client has an old charger.
-            OldCharger oldCharger = new OldCharger();
+            // Subject
+            Teacher teacher = new Teacher();
 
-            // Client wraps the old charger inside an adapter.
-            IPhoneCharger charger = new ChargerAdapter(oldCharger);
+            // Observers
+            Student amanda = new Student("Amanda");
+            Student john = new Student("John");
 
-            // Client can now use the expected interface.
-            charger.ChargePhone();
+            // Students subscribe to the teacher.
+            teacher.Subscribe(amanda);
+            teacher.Subscribe(john);
+
+            // Teacher sends one message.
+            // All subscribed students receive it automatically.
+            teacher.Notify("Exam is Friday!");
 
             Console.WriteLine();
             Console.WriteLine("Demo Explanation:");
-            Console.WriteLine("Adapter is structural because it changes how classes connect.");
-            Console.WriteLine("The old charger did not match the phone charger interface,");
-            Console.WriteLine("so the adapter made it compatible without changing OldCharger.");
+            Console.WriteLine("Observer is behavioral because it controls communication between objects.");
+            Console.WriteLine("The teacher does not manually call each student by name.");
+            Console.WriteLine("Instead, the teacher notifies everyone in the observer list.");
 
             Console.ReadLine();
         }
